@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Directory</title>
+    <link rel="stylesheet" href="valentine.css">
+
+</head>
+<body>
+  <div class="heartfield" id="heartfield" aria-hidden="true"></div>
+  <div class="container">
+    <h2>Why are you here?</h2>
+    <ul>
+      <li><a href="example.html">example.html</a></li>
+      <li><a href="love.jpg">love.jpg</a></li>
+    </ul>
+  </div>
+
+  <script>
+  (() => {
+    const field = document.getElementById("heartfield");
+    if (!field) return;
+
+    const hearts = ["💗","💖","💞","💘","💝","🎀","🌸"];
+    const COUNT = 60;
+
+    for (let i = 0; i < COUNT; i++) {
+      const s = document.createElement("span");
+      s.className = "heart";
+      s.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+      const left = Math.random() * 100;
+      const size = 14 + Math.random() * 18;
+      const dur  = 9 + Math.random() * 16;
+      const startY = Math.random() * 110;
+      const delay = -Math.random() * dur;
+
+      s.style.left = left + "vw";
+      s.style.fontSize = size + "px";
+      s.style.animationDuration = dur + "s";
+      s.style.animationDelay = delay + "s";
+      s.style.setProperty("--startY", startY + "vh");
+
+      field.appendChild(s);
+    }
+  })();
+  </script>
+</body>
+
+
+</html>

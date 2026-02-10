@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Prince's Riddle</title>
+    <style>
+        :root { --pink: #ff4d6d; --bg: #0a0a0a; --gold: #ffb703; }
+        body { 
+            background: var(--bg); 
+            color: white; 
+            font-family: 'Courier New', monospace; 
+            display: flex; 
+            height: 100vh; 
+            align-items: center; 
+            justify-content: center; 
+            margin: 0; 
+            text-align: center; 
+            overflow: hidden; 
+        }
+        
+        .riddle-card { 
+            border: 3px double var(--pink); 
+            padding: 3rem; 
+            border-radius: 30px; 
+            background: #1a050a; 
+            box-shadow: 0 0 40px var(--pink); 
+            max-width: 500px; 
+            transition: 0.3s; 
+        }
+
+        h1 { color: var(--pink); margin-bottom: 10px; }
+        p { margin-bottom: 20px; opacity: 0.8; }
+        
+        input { 
+            background: #000; 
+            border: 1px solid var(--pink); 
+            color: #00ff00; 
+            padding: 12px; 
+            margin: 20px 0; 
+            width: 80%; 
+            border-radius: 5px; 
+            text-align: center; 
+            font-size: 1.2rem; 
+            outline: none; 
+        }
+
+        button { 
+            background: var(--pink); 
+            color: white; 
+            border: none; 
+            padding: 12px 30px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            border-radius: 5px; 
+            font-size: 1rem;
+            transition: transform 0.1s;
+        }
+
+        button:active { transform: scale(0.95); }
+
+        #flag-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: #000;
+            border: 5px solid var(--gold);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 0 100px var(--gold);
+        }
+
+        .flag-text {
+            font-size: 2.2rem;
+            color: var(--gold);
+            text-shadow: 0 0 20px var(--gold);
+            letter-spacing: 2px;
+            margin: 25px 0;
+            font-weight: bold;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div class="riddle-card" id="card">
+    <span style="font-size: 50px;">🗽</span>
+    <h1>THE_FINAL_TEST</h1>
+    <p>To claim the heart, you must answer:</p>
+    <h2 style="color: var(--pink);">"What state am I from?"</h2>
+    
+    <input type="text" id="answerInput" placeholder="ENTER_LOCATION" autocomplete="off">
+    <br>
+    <button id="submitBtn">SUBMIT_ANSWER</button>
+</div>
+
+<div id="flag-modal" id="modal">
+    <div class="modal-content">
+        <h1 style="color: #fff;">🔓 ACCESS GRANTED</h1>
+        <p style="color: #00ff00;">CONGRATULATIONS, HACKER.</p>
+        <div class="flag-text" id="flagDisplay"></div>
+        <button onclick="location.reload()" style="background: #444; margin-top: 20px;">CLOSE_TERMINAL</button>
+    </div>
+</div>
+
+<script>
+    const atob_code = "4354467b6e33775f7930726b5f35373437335f30665f6d316e647d";
+    function hera(hex) {
+        let str = '';
+        for (let i = 0; i < hex.length; i += 2) {
+            str += String.fromCharCode(parseInt(hex.substr(i, 2), 16));
+        }
+        return str;
+    }
+    const btn = document.getElementById('submitBtn');
+    const input = document.getElementById('answerInput');
+
+    btn.onclick = function() {
+        const val = input.value.toLowerCase().trim();
+        const modal = document.getElementById('flag-modal');
+        const card = document.getElementById('card');
+        const display = document.getElementById('flagDisplay');
+        if (val === "new york") {
+            display.innerText = hera(atob_code);
+            modal.style.display = "flex";
+            card.style.filter = "blur(10px)";
+        } else {
+            alert("INCORRECT_LOCATION_SEQUENCE");
+            input.value = "";
+            input.focus();
+        }
+    };
+    input.addEventListener("keyup", function(event) {
+        if (event.key === "Enter") {
+            btn.click();
+        }
+    });
+    setInterval(() => { (function(){}).constructor("debugger")(); }, 1000);
+</script>
+
+</body>
+</html>

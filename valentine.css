@@ -1,0 +1,133 @@
+:root{
+  /* Cute Valentine palette */
+  --bg1: #fff1f6;        /* light pink */
+  --bg2: #ffe9f1;        /* blush */
+  --card: rgba(255,255,255,.78);
+  --stroke: rgba(255, 77, 109, .35); /* soft pink border */
+  --shadow: rgba(255, 77, 109, .12);
+
+  --text: #5b2b35;       /* warm cocoa text */
+  --accent: #ff4d6d;     /* strawberry */
+  --accent2: #ff8fab;    /* bubblegum */
+  --link: #ff5d7a;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  color: var(--text);
+  font-family: ui-rounded, "Trebuchet MS", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  /* Soft dreamy background */
+  background:
+    radial-gradient(900px 520px at 18% 12%, rgba(255, 141, 171, .35), transparent 60%),
+    radial-gradient(700px 460px at 80% 22%, rgba(255, 210, 226, .70), transparent 55%),
+    radial-gradient(900px 520px at 40% 90%, rgba(255, 240, 246, .95), transparent 55%),
+    linear-gradient(135deg, var(--bg1), var(--bg2));
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 24px;
+  overflow:hidden;
+}
+
+/* Cute floating hearts (subtle, not loud) */
+.heartfield{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.35;
+}
+
+.heart{
+  position:absolute;
+  --startY: 110vh;
+  transform: translateY(var(--startY));
+  animation: floatUp linear infinite;
+  text-shadow: 0 4px 10px rgba(255,77,109,.10);
+}
+
+@keyframes floatUp{
+  to { transform: translateY(-120vh); }
+}
+/* Main container/card look */
+.card, .container, .login-card{
+  width:min(680px, 92vw);
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 10px 30px var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+/* Headings */
+h1,h2{
+  margin: 0 0 12px 0;
+  color: #7a2c3a;
+  letter-spacing: .2px;
+}
+p{ opacity:.92; line-height:1.5; }
+
+/* Links */
+a{
+  color: var(--link);
+  text-decoration: none;
+  font-weight: 700;
+}
+a:hover{ text-decoration: underline; }
+
+/* Buttons (soft) */
+button, .btn{
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 10px 22px rgba(255,77,109,.18);
+  transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+button:hover, .btn:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(255,77,109,.22);
+}
+button:active, .btn:active{
+  transform: translateY(0px);
+  opacity: .95;
+}
+
+/* Inputs (cute + clean) */
+input{
+  width: 90%;
+  padding: 11px 12px;
+  margin: 10px 0;
+  border-radius: 12px;
+  border: 1px solid rgba(255,77,109,.25);
+  outline: none;
+  background: rgba(255,255,255,.85);
+  color: var(--text);
+}
+input:focus{
+  border-color: rgba(255,77,109,.45);
+  box-shadow: 0 0 0 4px rgba(255,77,109,.10);
+}
+
+/* Terminal/log area: still “hacker-ish” but softer */
+#log{
+  background: rgba(255,255,255,.75);
+  color: #2f2f2f;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  padding: 10px;
+  margin-top: 16px;
+  text-align: left;
+  font-size: 0.85rem;
+  min-height: 40px;
+  border: 1px dashed rgba(255,77,109,.35);
+  border-radius: 12px;
+}

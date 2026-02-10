@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Heart-DB Secure Login</title>
+    <link rel="stylesheet" href="valentine.css">
+
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .login-card {
+            width: 350px;
+            text-align: center;
+        }
+        input { width: 90%; }
+        button { width: 100%; }
+        #log { text-align: left; }
+    </style>
+</head>
+
+<body>
+    <div class="heartfield" id="heartfield" aria-hidden="true"></div>
+
+    <div class="login-card">
+        <h2>❤️ Heart-DB Login</h2>
+        <form id="loginForm" action="javascript:void(0);">
+            <input type="text" id="userInput" placeholder="Username" required autocomplete="off">
+            <input type="password" id="passInput" placeholder="Password" required>
+            <button type="submit">INITIALIZE DECRYPTION</button>
+        </form>
+        <div id="log">SYSTEM: Status Encrypted...</div>
+    </div>
+
+    <script>
+    (() => {
+      const field = document.getElementById("heartfield");
+      if (!field) return;
+
+      const hearts = ["💗","💖","💞","💘","💝","🎀","🌸"];
+      const COUNT = 60;
+
+      for (let i = 0; i < COUNT; i++) {
+        const s = document.createElement("span");
+        s.className = "heart";
+        s.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+        const left = Math.random() * 100;
+        const size = 14 + Math.random() * 18;
+        const dur  = 9 + Math.random() * 16;
+        const startY = Math.random() * 110;
+        const delay = -Math.random() * dur;
+
+        s.style.left = left + "vw";
+        s.style.fontSize = size + "px";
+        s.style.animationDuration = dur + "s";
+        s.style.animationDelay = delay + "s";
+        s.style.setProperty("--startY", startY + "vh");
+
+        field.appendChild(s);
+      }
+    })();
+    </script>
+
+    <script>
+        const sha256 = function(ascii) {
+            function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+            var mathPow = Math.pow, maxWord = mathPow(2, 32), result = '', words = [], asciiLength = ascii.length, hash = [], k = [], i = 0, j = 0;
+            var primeCounter = 2;
+            var isPrime = function(n) { for (var i = 2; i <= mathPow(n, 0.5); i++) if (n % i === 0) return false; return true; };
+            while (i < 64) { if (isPrime(primeCounter)) { k[i] = (mathPow(primeCounter, 1/3) * maxWord) | 0; hash[i] = (mathPow(primeCounter, 0.5) * maxWord) | 0; i++; } primeCounter++; }
+            ascii += '\x80'; while (ascii.length % 64 - 56) ascii += '\x00';
+            for (i = 0; i < ascii.length; i++) { j = ascii.charCodeAt(i); if (j >> 8) return; words[i >> 2] |= j << ((3 - i) % 4) * 8; }
+            words[words.length] = ((asciiLength * 8) / maxWord) | 0; words[words.length] = (asciiLength * 8) | 0;
+            for (j = 0; j < words.length; ) {
+                var w = words.slice(j, j += 16), oldHash = hash;
+                hash = hash.slice(0, 8);
+                for (i = 0; i < 64; i++) {
+                    var w15 = w[i - 15], w2 = w[i - 2];
+                    var s0 = rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3), s1 = rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10);
+                    var ch = (hash[4] & hash[5]) ^ (~hash[4] & hash[6]), maj = (hash[0] & hash[1]) ^ (hash[0] & hash[2]) ^ (hash[1] & hash[2]);
+                    var t1 = hash[7] + (rightRotate(hash[4], 6) ^ rightRotate(hash[4], 11) ^ rightRotate(hash[4], 25)) + ch + k[i] + (w[i] = (i < 16) ? w[i] : (w[i - 16] + s0 + w[i - 7] + s1) | 0);
+                    var t2 = (rightRotate(hash[0], 2) ^ rightRotate(hash[0], 13) ^ rightRotate(hash[0], 22)) + maj;
+                    hash = [(t1 + t2) | 0].concat(hash); hash[4] = (hash[4] + t1) | 0;
+                }
+                for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+            }
+            for (i = 0; i < 8; i++) { for (j = 3; j + 1; j--) { var b = (hash[i] >> (j * 8)) & 255; result += (b < 16 ? '0' : '') + b.toString(16); } }
+            return result;
+        };
+
+        const _U = "17478f532712d86f007182abfc51ec07b625132434f168aa72f8aa91ade40a80";
+        const _A = "1743826648384757373182abfc51ec07b625132434f93872752929493fj83942";
+        const _G = "17478f32984924758973883747734899357827935784389872f8aa91ade40a80";
+        const _B = "17478f532712d86f007182abfc41ec07b62548264592049409283791ade40a80";
+        const _P = "7fda1ea458e0e821ec3f71da733905cc0a27abf25d716d167db176d1e8912a46";
+        const _Z = "17478f5327283727364628283c51ec07b625132434f168aa72f8aa91ade40a80";
+        const _L = "17478f3824638284648292abfc51ec07b625132434f168aa72f8aa91ade40a80";
+        const _N = "17478f532712d86f007182abfc512904393q74fj8j787Q847Q37418349935835";
+        const _W = "17478f532712d39q8495w79w4789w573w875873w875479435893956698548980";
+        const _K = "17823q37jd4237cvj2fj7d847238787829479w888fwfjcaa72f8aaq2jdjd8383";
+        const _C = "swuq89793747422908jv9289482908942792838434f168aa72f8aa91ade40a80";
+        const _X = "1728298948723875843678537872389578728274847168aa72f8aa91ade40a80";
+        const _O = "10m9c328j947889378df78937749237t0j9fw478398985437598w5dkw98d9289";
+        const _Q = "902111111aqusjku281874238c89427s1897418974k258383478kd389k389684";
+        const _T = "17478f532712d86f007182abfc51ec07b625132434f168aa72f8aa91ade40a80";
+
+        document.getElementById('loginForm').onsubmit = function() {
+            const u = document.getElementById('userInput').value.trim();
+            const p = document.getElementById('passInput').value.trim();
+            const log = document.getElementById('log');
+
+            log.innerText = "AUTHENTICATING...";
+            log.style.color = "";
+
+            setTimeout(() => {
+                const uH = sha256(u);
+                const pH = sha256(p);
+
+                if (uH === _U && pH === _P) {
+                    log.innerText = "IDENTITY VERIFIED.";
+                    log.style.color = "gold";
+                    sessionStorage.setItem("vault_access", "true");
+                    setTimeout(() => {
+                        window.location.href = u + ".html";
+                    }, 800);
+                } else {
+                    log.innerText = "ERROR: ACCESS DENIED.";
+                    log.style.color = "#ff4d6d";
+                }
+            }, 400);
+        };
+    </script>
+
+</body>
+</html>
